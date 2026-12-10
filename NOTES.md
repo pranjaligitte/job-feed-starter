@@ -1,0 +1,5 @@
+1. **Broken:** `normalize_city` missed capitalized aliases; `min_years` used `nums[-1]` instead of the minimum (rejecting `"0-2 yrs"` and `"1-3 years"`); `dedupe` was case-sensitive and did not strip URL tracking params.
+2. **Fixes:** Lowercased city lookups in `normalize_city`, changed `min_years` to `min(int(n) for n in nums)`, and updated `dedupe` to ignore case and strip `utm_*`/tracking query parameters with safe `.get()` handling.
+3. **Backend added:** Implemented `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py` and exposed `GET /jobs` (`city`, `q`, optional `fresher_only`, sorted newest first) using Python's stdlib `http.server` in `jobfeed/api.py`.
+4. **Removed/Threw away:** Nothing removed; `fresher_feed` now delegates to `search(jobs, fresher_only=True)` to avoid duplicate filtering logic, and `tests/test_feed.py` was left unchanged.
+5. **Limitations:** Completed the Backend track only (no frontend UI or cloud deployment); `/jobs` has no pagination or authentication and serves the static `data/jobs.json` file.
